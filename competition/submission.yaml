@@ -120,7 +120,7 @@ finetune:
   generated_with: []    # models that generated the data, each as "<service>: <model>"
   eval_command: "python neural-search-compilation/eval_arc_batched.py --adapter LatentOne/inkling2-mini-arc-C-step800 --adapter-revision 41fa00b3344ca3d2c6e01090e0b3a486dfcb213a --adapter-sha256 928eedcc2a7fabff6d67ee076949b61fe3de43fd41535c871ea217b13efa446c --data LatentOne/arc-agi-2-halo-inkling --data-file eval/dev_100/validation.jsonl --out /tmp/nsc-arc-eval --batch-size 12 --padded-prompt-budget 24576 --seeds 1 2 3"   # same command as run.command
   eval_data: "LatentOne/arc-agi-2-halo-inkling (folders eval/dev_100 and eval/lockbox_100)"   # namespace first
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
+  post: "https://x.com/latentone_/status/2132329220693278962"              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
 # ------------------------------------------------------------------------------------------------------------
@@ -147,7 +147,7 @@ partner:
 #   - Before the cutoff, for the judged submission: publish your writeup (below), post on X for a
 #     post-training track (finetune.post), push your final code to your public fork, and make your HuggingFace
 #     model and datasets public. Push nothing after the cutoff, to GitHub or to HuggingFace.
-final_review: false
+final_review: true
 # TRAJECTORIES. Some tracks judge how you worked with coding agents and models. If you used agents and don't
 # submit your trajectories, you're not in those tracks. A submission without trajectories is still judged.
 # Trajectories are the session logs your agents saved while you worked, from your own harness too. Send only
