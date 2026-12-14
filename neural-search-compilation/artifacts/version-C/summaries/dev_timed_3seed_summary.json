@@ -1,0 +1,176 @@
+{
+  "metric": "ARC-AGI-2 task-level exact match, 1 greedy guess",
+  "script": "eval_arc_batched.py",
+  "model": "thinkingmachines/Inkling-2-Mini",
+  "revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
+  "adapter": "/mnt/inkling/frozen/version-C-step800-sha928eedcc",
+  "adapter_sha256": "928eedcc2a7fabff6d67ee076949b61fe3de43fd41535c871ea217b13efa446c",
+  "data": "/run/timed/validation.jsonl",
+  "data_sha256": "c2adb9fd4839ec503995e78623fef4e8fc4734fff0df763d67ce3289bdab231f",
+  "tasks": 100,
+  "inputs": 107,
+  "arms": [
+    "base",
+    "adapter"
+  ],
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "full_file_tasks": 100,
+  "full_file_inputs": 107,
+  "full_file_batches": 16,
+  "full_file_batch_sizes": [
+    12,
+    12,
+    12,
+    12,
+    12,
+    9,
+    7,
+    7,
+    6,
+    5,
+    3,
+    3,
+    2,
+    2,
+    2,
+    1
+  ],
+  "batches": 16,
+  "batch_indices_run": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "batch_sizes": [
+    12,
+    12,
+    12,
+    12,
+    12,
+    9,
+    7,
+    7,
+    6,
+    5,
+    3,
+    3,
+    2,
+    2,
+    2,
+    1
+  ],
+  "max_prompt_tokens": 12255,
+  "batch_size": 12,
+  "padded_prompt_budget": 24576,
+  "max_new_tokens": 2048,
+  "attn_implementation": "image default",
+  "decoding": "greedy",
+  "token_used": false,
+  "load_s": 20.8,
+  "attn_implementation_loaded": "eager",
+  "base_tasks_solved": [
+    7,
+    7,
+    7
+  ],
+  "adapter_tasks_solved": [
+    19,
+    19,
+    19
+  ],
+  "per_seed": [
+    {
+      "seed": 1,
+      "base": {
+        "tasks": 100,
+        "inputs": 107,
+        "tasks_solved": 7,
+        "inputs_solved": 8,
+        "invalid": 3,
+        "copies_of_input": 15,
+        "generated_tokens": 45179
+      },
+      "adapter": {
+        "tasks": 100,
+        "inputs": 107,
+        "tasks_solved": 19,
+        "inputs_solved": 20,
+        "invalid": 1,
+        "copies_of_input": 6,
+        "generated_tokens": 43492
+      },
+      "generation_s": {
+        "base": 2747.3,
+        "adapter": 2965.7
+      }
+    },
+    {
+      "seed": 2,
+      "base": {
+        "tasks": 100,
+        "inputs": 107,
+        "tasks_solved": 7,
+        "inputs_solved": 8,
+        "invalid": 3,
+        "copies_of_input": 15,
+        "generated_tokens": 45179
+      },
+      "adapter": {
+        "tasks": 100,
+        "inputs": 107,
+        "tasks_solved": 19,
+        "inputs_solved": 20,
+        "invalid": 1,
+        "copies_of_input": 6,
+        "generated_tokens": 43492
+      },
+      "generation_s": {
+        "base": 2708.1,
+        "adapter": 2941.6
+      }
+    },
+    {
+      "seed": 3,
+      "base": {
+        "tasks": 100,
+        "inputs": 107,
+        "tasks_solved": 7,
+        "inputs_solved": 8,
+        "invalid": 3,
+        "copies_of_input": 15,
+        "generated_tokens": 45179
+      },
+      "adapter": {
+        "tasks": 100,
+        "inputs": 107,
+        "tasks_solved": 19,
+        "inputs_solved": 20,
+        "invalid": 1,
+        "copies_of_input": 6,
+        "generated_tokens": 43492
+      },
+      "generation_s": {
+        "base": 2698.4,
+        "adapter": 2768.1
+      }
+    }
+  ],
+  "elapsed_s": 16860.4
+}

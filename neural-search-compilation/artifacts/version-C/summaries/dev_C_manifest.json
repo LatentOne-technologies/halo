@@ -1,0 +1,18 @@
+{
+  "arm": "C_warm_r32_attn",
+  "training_run": "C_warm_r32_attn-20261212T001242Z-7b2ae973",
+  "checkpoint_step": 800,
+  "adapter": "/mnt/inkling/eggbot-overnight-r32/C_warm_r32_attn-20261212T001242Z-7b2ae973/checkpoints/checkpoint-800",
+  "expect_experts": 0,
+  "adapter_only": true,
+  "adapter_sha256": "928eedcc2a7fabff6d67ee076949b61fe3de43fd41535c871ea217b13efa446c",
+  "adapter_config_sha256": "5fcf9559b17b56a6b673fd18f4bee3700e9d09c873af0bbf3aec86a9d3e64c1e",
+  "dev_sha256": "c2adb9fd4839ec503995e78623fef4e8fc4734fff0df763d67ce3289bdab231f",
+  "evaluator_sha256": "cc6f77581be69b14b97a8c983f469274d9c013ecc39d75f8ad3c56a79ada7080",
+  "wrapper_sha256": "b46531904f45f132abc75a493256f2b018888198ae0acd1d416b258feedeeb3b",
+  "loader_sha256": "489386548ef6448abd8de2e7f152bf54a69ace2417bb06888b9ea4b3c25f3dfb",
+  "grid_parser_sha256": "0d828418c794eca148deba1c0a1a1c7d672f4379a6132f3bb7b91ff96a6d6b7b",
+  "shards": 4,
+  "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+  "training_result_present": true
+}

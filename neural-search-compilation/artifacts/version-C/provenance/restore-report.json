@@ -1,0 +1,22 @@
+{
+  "initial_adapter": "/run/eggbot/armg-frozen",
+  "counts": {
+    "attention_lora_trainable": 19562496,
+    "expert_lora_trainable": 0,
+    "non_lora_trainable": 0
+  },
+  "peft_scaling_values": [
+    2.0
+  ],
+  "expert_lora_layers": 0,
+  "initial_adapter_sha256": "1190b4e85a4b57b4b5636d08e14067829c9f9fb0885c604655d731b442f04bc8",
+  "restore": {
+    "saved_tensors": 240,
+    "restored": 240,
+    "live_lora_tensors": 288,
+    "new_lora_tensors_left_at_init": 48,
+    "max_abs_diff_restored_slices": 0.0,
+    "problems": []
+  },
+  "problems": []
+}

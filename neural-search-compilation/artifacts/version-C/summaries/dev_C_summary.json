@@ -1,0 +1,30 @@
+{
+  "tasks": 100,
+  "test_inputs": 107,
+  "adapter_exact_tasks": 19,
+  "adapter_exact_inputs": 20,
+  "adapter_valid_grids": 106,
+  "adapter_answer_token_loss": 0.035198971648411036,
+  "solved_task_ids": [
+    "08ed6ac7",
+    "17cae0c1",
+    "1d0a4b61",
+    "21f83797",
+    "22168020",
+    "444801d8",
+    "484b58aa",
+    "4c4377d9",
+    "5614dbcf",
+    "6f8cd79b",
+    "7ee1c6ea",
+    "8403a5d5",
+    "9565186b",
+    "aabf363d",
+    "be94b721",
+    "ce8d95cc",
+    "d13f3404",
+    "e048c9ed",
+    "f8b3ba0a"
+  ],
+  "base_generation_skipped": true
+}

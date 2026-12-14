@@ -1,0 +1,35 @@
+model_name_or_path: thinkingmachines/Inkling-2-Mini
+model_revision: fcd43a4241eb71e9f56f5f4d4bb125438cc613d9
+pad_token: <|endoftext|>
+moe_balancing: none
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.0
+lora_target_modules: .*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear
+dataset: /tmp/nsc-arc/stage1_mix800/dataset
+conversation_field: messages
+train_on_completions_only: true
+assistant_message_template: <|message_model|>
+dataset_num_proc: 8
+packing: true
+max_length: 8192
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 1
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+learning_rate: 0.0001
+lr_scheduler_type: cosine
+num_train_epochs: 3.0
+seed: 42
+logging_steps: 1
+logging_nan_inf_filter: false
+report_to: none
+push_to_hub: false
+eval_strategy: 'no'
+save_strategy: steps
+save_total_limit: 2
+save_only_model: true
+output_dir: /tmp/nsc-arc/stage1_mix800/checkpoints
+max_steps: 800
+save_steps: 400

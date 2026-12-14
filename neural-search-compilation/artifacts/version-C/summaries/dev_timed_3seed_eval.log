@@ -1,0 +1,127 @@
+[    16.9s 20:24:29Z] [transformers] Unknown quantization type, got modelopt - supported types are: ['awq', 'bitsandbytes_4bit', 'bitsandbytes_8bit', 'gptq', 'aqlm', 'quanto', 'quark', 'fouroversix', 'fp_quant', 'eetq', 'higgs', 'hqq', 'compressed-tensors', 'fbgemm_fp8', 'torchao', 'bitnet', 'vptq', 'spqr', 'fp8', 'gguf', 'nvfp4', 'mxfp8', 'auto-round', 'mxfp4', 'metal', 'sinq', 'gemma']. Hence, we will skip the quantization. To remove the warning, you can delete the quantization_config attribute in config.json
+[    18.7s 20:24:31Z] 
+[    19.1s 20:24:31Z] Loading weights:   0%|          | 0/1115 [00:00<?, ?it/s]
+[    19.2s 20:24:31Z] Loading weights:   0%|          | 4/1115 [00:00<01:47, 10.34it/s]
+[    20.9s 20:24:33Z] Loading weights:   6%|▌         | 63/1115 [00:00<00:06, 160.74it/s]
+[    21.3s 20:24:33Z] Loading weights:   8%|▊         | 94/1115 [00:02<00:26, 38.99it/s] 
+[    21.5s 20:24:33Z] Loading weights:  13%|█▎        | 145/1115 [00:02<00:16, 59.93it/s]
+[    21.8s 20:24:34Z] Loading weights:  15%|█▌        | 168/1115 [00:02<00:13, 67.64it/s]
+[    22.1s 20:24:34Z] Loading weights:  21%|██        | 233/1115 [00:03<00:09, 96.55it/s]
+[    22.4s 20:24:34Z] Loading weights:  24%|██▍       | 265/1115 [00:03<00:08, 104.91it/s]
+[    22.9s 20:24:35Z] Loading weights:  27%|██▋       | 297/1115 [00:03<00:08, 100.90it/s]
+[    23.2s 20:24:35Z] Loading weights:  30%|██▉       | 330/1115 [00:04<00:08, 92.14it/s] 
+[    23.5s 20:24:35Z] Loading weights:  36%|███▌      | 397/1115 [00:04<00:05, 122.96it/s]
+[    23.7s 20:24:36Z] Loading weights:  38%|███▊      | 429/1115 [00:04<00:05, 118.16it/s]
+[    24.1s 20:24:36Z] Loading weights:  40%|███▉      | 443/1115 [00:04<00:06, 105.39it/s]
+[    24.3s 20:24:36Z] Loading weights:  44%|████▍     | 493/1115 [00:05<00:05, 117.41it/s]
+[    24.6s 20:24:37Z] Loading weights:  45%|████▌     | 505/1115 [00:05<00:06, 100.07it/s]
+[    25.0s 20:24:37Z] Loading weights:  50%|█████     | 559/1115 [00:05<00:04, 132.80it/s]
+[    25.1s 20:24:37Z] Loading weights:  52%|█████▏    | 581/1115 [00:06<00:05, 99.99it/s] 
+[    25.3s 20:24:37Z] Loading weights:  53%|█████▎    | 593/1115 [00:06<00:05, 96.51it/s]
+[    25.9s 20:24:38Z] Loading weights:  54%|█████▍    | 604/1115 [00:06<00:05, 95.18it/s]
+[    26.7s 20:24:39Z] Loading weights:  56%|█████▌    | 621/1115 [00:07<00:08, 58.04it/s]
+[    27.3s 20:24:39Z] Loading weights:  57%|█████▋    | 641/1115 [00:07<00:11, 43.05it/s]
+[    27.5s 20:24:39Z] Loading weights:  58%|█████▊    | 648/1115 [00:08<00:14, 31.22it/s]
+[    27.9s 20:24:40Z] Loading weights:  59%|█████▉    | 661/1115 [00:08<00:12, 36.70it/s]
+[    27.9s 20:24:40Z] Loading weights:  61%|██████▏   | 683/1115 [00:09<00:10, 40.70it/s]
+[    27.9s 20:24:40Z] Loading weights: 100%|██████████| 1115/1115 [00:09<00:00, 121.45it/s]
+[    49.5s 20:25:02Z] seed 1 base: batch 0 (of 16 in the full file), 12 inputs, 18.2s
+[    75.7s 20:25:28Z] seed 1 base: batch 1 (of 16 in the full file), 12 inputs, 26.2s
+[   113.3s 20:26:05Z] seed 1 base: batch 2 (of 16 in the full file), 12 inputs, 37.5s
+[   241.7s 20:28:14Z] seed 1 base: batch 3 (of 16 in the full file), 12 inputs, 128.4s
+[   430.5s 20:31:22Z] seed 1 base: batch 4 (of 16 in the full file), 12 inputs, 188.8s
+[   696.2s 20:35:48Z] seed 1 base: batch 5 (of 16 in the full file), 9 inputs, 265.8s
+[   822.1s 20:37:54Z] seed 1 base: batch 6 (of 16 in the full file), 7 inputs, 125.8s
+[  1000.8s 20:40:53Z] seed 1 base: batch 7 (of 16 in the full file), 7 inputs, 178.7s
+[  1177.3s 20:43:49Z] seed 1 base: batch 8 (of 16 in the full file), 6 inputs, 176.5s
+[  1363.5s 20:46:56Z] seed 1 base: batch 9 (of 16 in the full file), 5 inputs, 186.3s
+[  1602.4s 20:50:54Z] seed 1 base: batch 10 (of 16 in the full file), 3 inputs, 238.9s
+[  1866.6s 20:55:19Z] seed 1 base: batch 11 (of 16 in the full file), 3 inputs, 264.2s
+[  2098.9s 20:59:11Z] seed 1 base: batch 12 (of 16 in the full file), 2 inputs, 232.2s
+[  2369.4s 21:03:41Z] seed 1 base: batch 13 (of 16 in the full file), 2 inputs, 270.5s
+[  2528.8s 21:06:21Z] seed 1 base: batch 14 (of 16 in the full file), 2 inputs, 159.4s
+[  2778.6s 21:10:31Z] seed 1 base: batch 15 (of 16 in the full file), 1 inputs, 249.8s
+[  2815.7s 21:11:08Z] seed 1 adapter: batch 0 (of 16 in the full file), 12 inputs, 37.1s
+[  2847.9s 21:11:40Z] seed 1 adapter: batch 1 (of 16 in the full file), 12 inputs, 32.2s
+[  2893.2s 21:12:25Z] seed 1 adapter: batch 2 (of 16 in the full file), 12 inputs, 45.3s
+[  2982.4s 21:13:54Z] seed 1 adapter: batch 3 (of 16 in the full file), 12 inputs, 89.2s
+[  3196.5s 21:17:28Z] seed 1 adapter: batch 4 (of 16 in the full file), 12 inputs, 214.1s
+[  3316.9s 21:19:29Z] seed 1 adapter: batch 5 (of 16 in the full file), 9 inputs, 120.4s
+[  3508.1s 21:22:40Z] seed 1 adapter: batch 6 (of 16 in the full file), 7 inputs, 191.2s
+[  3746.0s 21:26:38Z] seed 1 adapter: batch 7 (of 16 in the full file), 7 inputs, 237.8s
+[  3984.2s 21:30:36Z] seed 1 adapter: batch 8 (of 16 in the full file), 6 inputs, 238.3s
+[  4210.4s 21:34:22Z] seed 1 adapter: batch 9 (of 16 in the full file), 5 inputs, 226.2s
+[  4486.6s 21:38:59Z] seed 1 adapter: batch 10 (of 16 in the full file), 3 inputs, 276.2s
+[  4803.6s 21:44:16Z] seed 1 adapter: batch 11 (of 16 in the full file), 3 inputs, 317.1s
+[  5072.0s 21:48:44Z] seed 1 adapter: batch 12 (of 16 in the full file), 2 inputs, 268.4s
+[  5287.7s 21:52:20Z] seed 1 adapter: batch 13 (of 16 in the full file), 2 inputs, 215.7s
+[  5471.1s 21:55:23Z] seed 1 adapter: batch 14 (of 16 in the full file), 2 inputs, 183.4s
+[  5744.2s 21:59:56Z] seed 1 adapter: batch 15 (of 16 in the full file), 1 inputs, 273.1s
+[  5745.5s 21:59:57Z] {"seed": 1, "base": {"tasks": 100, "inputs": 107, "tasks_solved": 7, "inputs_solved": 8, "invalid": 3, "copies_of_input": 15, "generated_tokens": 45179}, "adapter": {"tasks": 100, "inputs": 107, "tasks_solved": 19, "inputs_solved": 20, "invalid": 1, "copies_of_input": 6, "generated_tokens": 43492}, "generation_s": {"base": 2747.3, "adapter": 2965.7}}
+[  5760.0s 22:00:12Z] seed 2 base: batch 0 (of 16 in the full file), 12 inputs, 15.7s
+[  5787.4s 22:00:39Z] seed 2 base: batch 1 (of 16 in the full file), 12 inputs, 27.4s
+[  5826.2s 22:01:18Z] seed 2 base: batch 2 (of 16 in the full file), 12 inputs, 38.8s
+[  5947.2s 22:03:19Z] seed 2 base: batch 3 (of 16 in the full file), 12 inputs, 121.0s
+[  6133.0s 22:06:25Z] seed 2 base: batch 4 (of 16 in the full file), 12 inputs, 185.8s
+[  6400.9s 22:10:53Z] seed 2 base: batch 5 (of 16 in the full file), 9 inputs, 267.9s
+[  6524.7s 22:12:57Z] seed 2 base: batch 6 (of 16 in the full file), 7 inputs, 123.9s
+[  6695.5s 22:15:47Z] seed 2 base: batch 7 (of 16 in the full file), 7 inputs, 170.7s
+[  6868.4s 22:18:40Z] seed 2 base: batch 8 (of 16 in the full file), 6 inputs, 172.9s
+[  7056.4s 22:21:48Z] seed 2 base: batch 9 (of 16 in the full file), 5 inputs, 188.0s
+[  7281.9s 22:25:34Z] seed 2 base: batch 10 (of 16 in the full file), 3 inputs, 225.5s
+[  7548.5s 22:30:00Z] seed 2 base: batch 11 (of 16 in the full file), 3 inputs, 266.7s
+[  7783.3s 22:33:55Z] seed 2 base: batch 12 (of 16 in the full file), 2 inputs, 234.8s
+[  8044.8s 22:38:17Z] seed 2 base: batch 13 (of 16 in the full file), 2 inputs, 261.5s
+[  8209.8s 22:41:02Z] seed 2 base: batch 14 (of 16 in the full file), 2 inputs, 165.0s
+[  8452.3s 22:45:04Z] seed 2 base: batch 15 (of 16 in the full file), 1 inputs, 242.5s
+[  8491.2s 22:45:43Z] seed 2 adapter: batch 0 (of 16 in the full file), 12 inputs, 38.9s
+[  8527.1s 22:46:19Z] seed 2 adapter: batch 1 (of 16 in the full file), 12 inputs, 35.9s
+[  8573.6s 22:47:06Z] seed 2 adapter: batch 2 (of 16 in the full file), 12 inputs, 46.5s
+[  8665.5s 22:48:37Z] seed 2 adapter: batch 3 (of 16 in the full file), 12 inputs, 91.9s
+[  8886.3s 22:52:18Z] seed 2 adapter: batch 4 (of 16 in the full file), 12 inputs, 220.8s
+[  9006.3s 22:54:18Z] seed 2 adapter: batch 5 (of 16 in the full file), 9 inputs, 119.9s
+[  9145.9s 22:56:38Z] seed 2 adapter: batch 6 (of 16 in the full file), 7 inputs, 139.6s
+[  9351.6s 23:00:04Z] seed 2 adapter: batch 7 (of 16 in the full file), 7 inputs, 205.7s
+[  9556.2s 23:03:28Z] seed 2 adapter: batch 8 (of 16 in the full file), 6 inputs, 204.6s
+[  9782.6s 23:07:15Z] seed 2 adapter: batch 9 (of 16 in the full file), 5 inputs, 226.4s
+[ 10051.4s 23:11:43Z] seed 2 adapter: batch 10 (of 16 in the full file), 3 inputs, 268.8s
+[ 10365.3s 23:16:57Z] seed 2 adapter: batch 11 (of 16 in the full file), 3 inputs, 313.9s
+[ 10671.5s 23:22:03Z] seed 2 adapter: batch 12 (of 16 in the full file), 2 inputs, 306.2s
+[ 10905.6s 23:25:58Z] seed 2 adapter: batch 13 (of 16 in the full file), 2 inputs, 234.1s
+[ 11099.0s 23:29:11Z] seed 2 adapter: batch 14 (of 16 in the full file), 2 inputs, 193.5s
+[ 11393.9s 23:34:06Z] seed 2 adapter: batch 15 (of 16 in the full file), 1 inputs, 294.9s
+[ 11393.9s 23:34:06Z] {"seed": 2, "base": {"tasks": 100, "inputs": 107, "tasks_solved": 7, "inputs_solved": 8, "invalid": 3, "copies_of_input": 15, "generated_tokens": 45179}, "adapter": {"tasks": 100, "inputs": 107, "tasks_solved": 19, "inputs_solved": 20, "invalid": 1, "copies_of_input": 6, "generated_tokens": 43492}, "generation_s": {"base": 2708.1, "adapter": 2941.6}}
+[ 11411.9s 23:34:24Z] seed 3 base: batch 0 (of 16 in the full file), 12 inputs, 17.9s
+[ 11440.4s 23:34:52Z] seed 3 base: batch 1 (of 16 in the full file), 12 inputs, 28.5s
+[ 11482.4s 23:35:34Z] seed 3 base: batch 2 (of 16 in the full file), 12 inputs, 42.0s
+[ 11615.4s 23:37:47Z] seed 3 base: batch 3 (of 16 in the full file), 12 inputs, 133.0s
+[ 11808.3s 23:41:00Z] seed 3 base: batch 4 (of 16 in the full file), 12 inputs, 192.9s
+[ 12071.1s 23:45:23Z] seed 3 base: batch 5 (of 16 in the full file), 9 inputs, 262.7s
+[ 12189.6s 23:47:22Z] seed 3 base: batch 6 (of 16 in the full file), 7 inputs, 118.5s
+[ 12372.3s 23:50:24Z] seed 3 base: batch 7 (of 16 in the full file), 7 inputs, 182.7s
+[ 12544.0s 23:53:16Z] seed 3 base: batch 8 (of 16 in the full file), 6 inputs, 171.7s
+[ 12727.1s 23:56:19Z] seed 3 base: batch 9 (of 16 in the full file), 5 inputs, 183.1s
+[ 12954.8s 00:00:07Z] seed 3 base: batch 10 (of 16 in the full file), 3 inputs, 227.7s
+[ 13213.9s 00:04:26Z] seed 3 base: batch 11 (of 16 in the full file), 3 inputs, 259.1s
+[ 13438.5s 00:08:11Z] seed 3 base: batch 12 (of 16 in the full file), 2 inputs, 224.6s
+[ 13697.4s 00:12:29Z] seed 3 base: batch 13 (of 16 in the full file), 2 inputs, 258.9s
+[ 13857.0s 00:15:09Z] seed 3 base: batch 14 (of 16 in the full file), 2 inputs, 159.6s
+[ 14092.3s 00:19:04Z] seed 3 base: batch 15 (of 16 in the full file), 1 inputs, 235.3s
+[ 14126.3s 00:19:38Z] seed 3 adapter: batch 0 (of 16 in the full file), 12 inputs, 34.0s
+[ 14156.4s 00:20:08Z] seed 3 adapter: batch 1 (of 16 in the full file), 12 inputs, 30.1s
+[ 14199.9s 00:20:52Z] seed 3 adapter: batch 2 (of 16 in the full file), 12 inputs, 43.4s
+[ 14288.2s 00:22:20Z] seed 3 adapter: batch 3 (of 16 in the full file), 12 inputs, 88.3s
+[ 14498.4s 00:25:50Z] seed 3 adapter: batch 4 (of 16 in the full file), 12 inputs, 210.2s
+[ 14612.8s 00:27:45Z] seed 3 adapter: batch 5 (of 16 in the full file), 9 inputs, 114.3s
+[ 14752.6s 00:30:05Z] seed 3 adapter: batch 6 (of 16 in the full file), 7 inputs, 139.8s
+[ 14948.5s 00:33:20Z] seed 3 adapter: batch 7 (of 16 in the full file), 7 inputs, 195.9s
+[ 15143.1s 00:36:35Z] seed 3 adapter: batch 8 (of 16 in the full file), 6 inputs, 194.5s
+[ 15358.0s 00:40:10Z] seed 3 adapter: batch 9 (of 16 in the full file), 5 inputs, 214.9s
+[ 15622.9s 00:44:35Z] seed 3 adapter: batch 10 (of 16 in the full file), 3 inputs, 264.9s
+[ 15925.1s 00:49:37Z] seed 3 adapter: batch 11 (of 16 in the full file), 3 inputs, 302.2s
+[ 16191.4s 00:54:03Z] seed 3 adapter: batch 12 (of 16 in the full file), 2 inputs, 266.4s
+[ 16404.3s 00:57:36Z] seed 3 adapter: batch 13 (of 16 in the full file), 2 inputs, 212.9s
+[ 16587.8s 01:00:40Z] seed 3 adapter: batch 14 (of 16 in the full file), 2 inputs, 183.5s
+[ 16860.4s 01:05:12Z] seed 3 adapter: batch 15 (of 16 in the full file), 1 inputs, 272.6s
+[ 16861.7s 01:05:14Z] {"seed": 3, "base": {"tasks": 100, "inputs": 107, "tasks_solved": 7, "inputs_solved": 8, "invalid": 3, "copies_of_input": 15, "generated_tokens": 45179}, "adapter": {"tasks": 100, "inputs": 107, "tasks_solved": 19, "inputs_solved": 20, "invalid": 1, "copies_of_input": 6, "generated_tokens": 43492}, "generation_s": {"base": 2698.4, "adapter": 2768.1}}
+[ 16861.7s 01:05:14Z] {"metric": "ARC-AGI-2 task-level exact match, 1 greedy guess", "script": "eval_arc_batched.py", "model": "thinkingmachines/Inkling-2-Mini", "revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9", "adapter": "/mnt/inkling/frozen/version-C-step800-sha928eedcc", "adapter_sha256": "928eedcc2a7fabff6d67ee076949b61fe3de43fd41535c871ea217b13efa446c", "data": "/run/timed/validation.jsonl", "data_sha256": "c2adb9fd4839ec503995e78623fef4e8fc4734fff0df763d67ce3289bdab231f", "tasks": 100, "inputs": 107, "arms": ["base", "adapter"], "seeds": [1, 2, 3], "full_file_tasks": 100, "full_file_inputs": 107, "full_file_batches": 16, "full_file_batch_sizes": [12, 12, 12, 12, 12, 9, 7, 7, 6, 5, 3, 3, 2, 2, 2, 1], "batches": 16, "batch_indices_run": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], "batch_sizes": [12, 12, 12, 12, 12, 9, 7, 7, 6, 5, 3, 3, 2, 2, 2, 1], "max_prompt_tokens": 12255, "batch_size": 12, "padded_prompt_budget": 24576, "max_new_tokens": 2048, "attn_implementation": "image default", "decoding": "greedy", "token_used": false, "load_s": 20.8, "attn_implementation_loaded": "eager", "base_tasks_solved": [7, 7, 7], "adapter_tasks_solved": [19, 19, 19], "per_seed": [{"seed": 1, "base": {"tasks": 100, "inputs": 107, "tasks_solved": 7, "inputs_solved": 8, "invalid": 3, "copies_of_input": 15, "generated_tokens": 45179}, "adapter": {"tasks": 100, "inputs": 107, "tasks_solved": 19, "inputs_solved": 20, "invalid": 1, "copies_of_input": 6, "generated_tokens": 43492}, "generation_s": {"base": 2747.3, "adapter": 2965.7}}, {"seed": 2, "base": {"tasks": 100, "inputs": 107, "tasks_solved": 7, "inputs_solved": 8, "invalid": 3, "copies_of_input": 15, "generated_tokens": 45179}, "adapter": {"tasks": 100, "inputs": 107, "tasks_solved": 19, "inputs_solved": 20, "invalid": 1, "copies_of_input": 6, "generated_tokens": 43492}, "generation_s": {"base": 2708.1, "adapter": 2941.6}}, {"seed": 3, "base": {"tasks": 100, "inputs": 107, "tasks_solved": 7, "inputs_solved": 8, "invalid": 3, "copies_of_input": 15, "generated_tokens": 45179}, "adapter": {"tasks": 100, "inputs": 107, "tasks_solved": 19, "inputs_solved": 20, "invalid": 1, "copies_of_input": 6, "generated_tokens": 43492}, "generation_s": {"base": 2698.4, "adapter": 2768.1}}], "elapsed_s": 16860.4}

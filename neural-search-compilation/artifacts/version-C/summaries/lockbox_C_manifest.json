@@ -1,0 +1,38 @@
+{
+ "run_id": "20261212T045035Z-eb1ac9b1",
+ "arm": "C_warm_r32_attn",
+ "training_run": "C_warm_r32_attn-20261212T001242Z-7b2ae973",
+ "adapter": "/mnt/inkling/eggbot-overnight-r32/C_warm_r32_attn-20261212T001242Z-7b2ae973/checkpoints/checkpoint-800",
+ "adapter_identity": {
+  "global_step": 800,
+  "adapter_sha256": "928eedcc2a7fabff6d67ee076949b61fe3de43fd41535c871ea217b13efa446c",
+  "adapter_config_sha256": "5fcf9559b17b56a6b673fd18f4bee3700e9d09c873af0bbf3aec86a9d3e64c1e"
+ },
+ "expect_experts": 0,
+ "shards": 4,
+ "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+ "lock_sha256": "a374728f459ae3584e8da039948c07a56a4799a409f099417313a75b8111b651",
+ "scorer_sha256": {
+  "answer_only.py": "4b15196acdceb357bbc610b43e7f8bdce402e6f35f124f218fc407dbb3220733",
+  "compare_arc.py": "cc6f77581be69b14b97a8c983f469274d9c013ecc39d75f8ad3c56a79ada7080",
+  "grid_stream.py": "0d828418c794eca148deba1c0a1a1c7d672f4379a6132f3bb7b91ff96a6d6b7b",
+  "lockbox_eval.py": "ff6f8d03e39b27f49ff427b0e5da821c0a2c958e3ef10d8dcf48fce25058c1ac",
+  "lockbox_protocol.py": "8054f17114ce7bf25c2d627cca665d63c39b24d4ddb101ba5cb6a2ecfdadf0de"
+ },
+ "parity_plan_sha256": "c1b7cf9c79977c2f7cc00faa8995364cfd8f1ab07fee6dbe2c451a62ec4b8783",
+ "shard_script_sha256": "6ca08b2aa67db25a305ae96a2758fb182aeebfef117e34e7c3559ea047604c9a",
+ "loader_sha256": "489386548ef6448abd8de2e7f152bf54a69ace2417bb06888b9ea4b3c25f3dfb",
+ "decoding": {
+  "do_sample": false,
+  "eos_token_id": [
+   200006,
+   200010
+  ],
+  "loop_num_passes_override": null,
+  "max_new_tokens": 2048,
+  "pad_token_id": 199999,
+  "reasoning_effort": 0.0,
+  "use_cache": true
+ },
+ "started_utc": "2026-12-12T04:51:04Z"
+}

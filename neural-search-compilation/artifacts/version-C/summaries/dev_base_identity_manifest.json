@@ -1,0 +1,26 @@
+{
+  "run_id": "20261210T221409Z-c05b1b39",
+  "mode": "identity",
+  "seed": 42,
+  "num_color_perms": 1,
+  "shards": 4,
+  "arms": [
+    "base",
+    "family",
+    "mix"
+  ],
+  "family_step": 804,
+  "mix_step": 800,
+  "dev_sha256": "c2adb9fd4839ec503995e78623fef4e8fc4734fff0df763d67ce3289bdab231f",
+  "expected_dev_sha256": "c2adb9fd4839ec503995e78623fef4e8fc4734fff0df763d67ce3289bdab231f",
+  "family_adapter_sha256": "ec26b3596e9530de33433a3c0c9737f7a70b59025932fffaac224438437e4ca7",
+  "expected_family_adapter_sha256": "ec26b3596e9530de33433a3c0c9737f7a70b59025932fffaac224438437e4ca7",
+  "mix_adapter_sha256": "bba6f2b1d5c3c540bc43c2c0b837e764e33e75b8417774508e4a4eab57c58a96",
+  "expected_mix_adapter_sha256": "bba6f2b1d5c3c540bc43c2c0b837e764e33e75b8417774508e4a4eab57c58a96",
+  "evaluator": "eggbot-score_arc.py",
+  "removed_teacher_forcing_probe": true,
+  "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+  "hourly_usd": 4.5396,
+  "dollar_ceiling_usd": 12.0,
+  "hf_prefix": "eggbot-augvote-dev/20261210T221409Z-c05b1b39"
+}

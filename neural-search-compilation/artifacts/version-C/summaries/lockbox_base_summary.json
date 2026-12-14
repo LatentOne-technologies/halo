@@ -1,0 +1,41 @@
+{
+ "arm": "base_no_adapter",
+ "tasks": 100,
+ "test_inputs": 107,
+ "exact_tasks": 5,
+ "exact_inputs": 7,
+ "valid_grids": 107,
+ "output_tokens": 39635,
+ "generation_seconds_summed_over_shards": 2400.137554205,
+ "batch_seconds": [
+  26.7,
+  51.6,
+  134.2,
+  86.5,
+  66.2,
+  73.6,
+  145.8,
+  212.7,
+  192.9,
+  93.1,
+  233.1,
+  310.9,
+  209.7,
+  292.2,
+  270.9
+ ],
+ "wall_seconds_orchestrator": 727.6338641643524,
+ "lock_sha256": "a374728f459ae3584e8da039948c07a56a4799a409f099417313a75b8111b651",
+ "decoding": {
+  "do_sample": false,
+  "eos_token_id": [
+   200006,
+   200010
+  ],
+  "loop_num_passes_override": null,
+  "max_new_tokens": 2048,
+  "pad_token_id": 199999,
+  "reasoning_effort": 0.0,
+  "use_cache": true
+ }
+}

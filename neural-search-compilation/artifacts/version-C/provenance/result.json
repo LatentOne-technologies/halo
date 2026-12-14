@@ -1,0 +1,80 @@
+{
+  "run_id": "C_warm_r32_attn-20261212T001242Z-7b2ae973",
+  "arm": "C_warm_r32_attn",
+  "smoke": false,
+  "spec": {
+    "pool": "pool_warm_clean",
+    "init": "armg",
+    "targets": [
+      "q_proj.linear",
+      "k_proj.linear",
+      "v_proj.linear",
+      "relative_position_bias.linear",
+      "o_proj.linear",
+      "o_proj.gate_proj"
+    ],
+    "steps": 800,
+    "expect_attn": 19562496,
+    "expect_expert": 0
+  },
+  "inputs": {
+    "pool": "/run/eggbot/data/pool_warm_clean",
+    "pool_sha256": {
+      "train": "ed3a13536cc50d7bda16d1e953baaaf549c780fe7c9b6aefe3dd2be6b2018c10",
+      "validation": "dceeac93984a2f02f74629aadfd16e44820b6fb0345c669ab7d3ebf5469ee985"
+    },
+    "adapter_dir": "/run/eggbot/armg-frozen"
+  },
+  "rows": {
+    "train": 2247,
+    "validation": 107
+  },
+  "recipe_sha256": "d8f87c5f97d43167168e0ffd74e7d55350a8794d3a0188d514e36bf8cceb8c11",
+  "checkpoint_keys": {
+    "total": 288,
+    "expert": 0,
+    "attention": 288
+  },
+  "checkpoint": "/mnt/inkling/eggbot-overnight-r32/C_warm_r32_attn-20261212T001242Z-7b2ae973/checkpoints/checkpoint-800",
+  "global_step": 800,
+  "epoch": 1.0389610389610389,
+  "files": [
+    "README.md",
+    "adapter_config.json",
+    "adapter_model.safetensors",
+    "chat_template.jinja",
+    "processor_config.json",
+    "scheduler.pt",
+    "tokenizer.json",
+    "tokenizer_config.json",
+    "trainer_state.json"
+  ],
+  "adapter_sha256": "928eedcc2a7fabff6d67ee076949b61fe3de43fd41535c871ea217b13efa446c",
+  "loss_first": 0.032367631793022156,
+  "loss_last50": 0.03917714754585177,
+  "loss_mean": 0.04385642851568264,
+  "max_grad": 20.807947158813477,
+  "all_finite": true,
+  "restore_report": {
+    "initial_adapter": "/run/eggbot/armg-frozen",
+    "counts": {
+      "attention_lora_trainable": 19562496,
+      "expert_lora_trainable": 0,
+      "non_lora_trainable": 0
+    },
+    "peft_scaling_values": [
+      2.0
+    ],
+    "expert_lora_layers": 0,
+    "initial_adapter_sha256": "1190b4e85a4b57b4b5636d08e14067829c9f9fb0885c604655d731b442f04bc8",
+    "restore": {
+      "saved_tensors": 240,
+      "restored": 240,
+      "live_lora_tensors": 288,
+      "new_lora_tensors_left_at_init": 48,
+      "max_abs_diff_restored_slices": 0.0,
+      "problems": []
+    },
+    "problems": []
+  }
+}

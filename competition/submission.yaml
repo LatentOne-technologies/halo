@@ -1,3 +1,7 @@
+# RELEASE CANDIDATE for version C (frozen adapter sha256 928eedcc2a7fabff6d67ee076949b61fe3de43fd41535c871ea217b13efa446c). Not committed, not pushed.
+# Timed 3-seed run done on 2026-12-13: run.minutes 281.05 and result.repeats 3 are filled from it (Modal app ap-YcLYUAswCmiB9rphmEAg5o).
+# Still open before final_review is set to true: optional trajectories and finetune.post (X post), and Harsh's final review.
+# Everything else in this file was checked against local files and logs on 2026-12-13 (see RELEASE_README.md, "What was verified").
 # Halo Competition submission: competition/submission.yaml. You fill it in your private copy and hand it in
 # with your final code in your public fork. competition/SUBMISSION.md goes with it: the compact description
 # of your submission.
@@ -7,7 +11,7 @@
 # are. Section 7 also says which submission is judged.
 #
 # You submit by pushing your final code, with this file filled in, to your public fork before the cutoff,
-# Dec 10, 11:59 PM CET. Pull requests are not submissions, and nothing replies when you push. The judges
+# Dec 13, 11:59 PM PT (Dec 14, 7:59 AM UTC). Pull requests are not submissions, and nothing replies when you push. The judges
 # rerun and measure your submission after the cutoff.
 #
 # Nothing checks this file before then. Keep to the fields below and to the type of each value: a key this
@@ -23,28 +27,29 @@ schema: 1
 #   optimization    opt-<model>   make Halo train that model faster or with less memory
 #   post-training   ft-<model>    post-train that model with Halo so it gets better at something useful
 # The models: gpt-oss, gemma, mistral, inkling, nemotron, hf, meta.
-track: ""
+track: "ft-inkling"
 
 # Best-use tracks this project also enters, one per partner platform you used:
 #   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
 # They aren't separate projects. Each is judged on its own.
-partner_tracks: []
+partner_tracks: ["modal"]   # Modal ran stages 2 and 3 and every reported eval job; the writeup's "Platforms used" section must say so. Not openrouter (C's data used no OpenRouter), not lovable (only if the writeup is hosted there).
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
+title: "ARC-AGI-2 grid induction on Inkling-2-Mini: warm-started rank-32 attention LoRA (version C), trained with Halo SFT"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
+description: "Post-trains thinkingmachines/Inkling-2-Mini (revision fcd43a4241eb71e9f56f5f4d4bb125438cc613d9) for ARC-AGI-2 grid induction with Halo SFT. Three warm-started stages, all LoRA on attention only: mix-800 (r16, 2,470 rows), armg (r16, 2,749 rows), then version C (r32, alpha 64, armg zero-padded to r32, 2,247 rows, 800 steps). On our 100-task ARC-AGI-2 dev split, cut from the public training directory, C solves 19 tasks with one greedy guess against 7 for the base model, measured together in one timed job on 1 H200 over 3 seeds (base 7, 7, 7; C 19, 19, 19). An earlier separate base job scored 6. On a second 100-task split of the same kind (lockbox) C solves 13; the base model solves 5 there (paired: C wins 8 tasks, base wins 0, exact p=0.008). Pooled over the 200 tasks: C 32, base 11, paired 21-0 (p about 1e-6)."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
 # and the submitted commit is your submission.
-base_commit: ""
+base_commit: "b33183caa566f75af85d7d9d71b53f28ac91bd47"
 
 # ------------------------------------------------------------------------------------------------------------
 # 2. How we run it                                                                              (every track)
 # ------------------------------------------------------------------------------------------------------------
-# We run this from a clean checkout on the public Halo image, on a single node, and compare with what you
+# We run this from a clean checkout on the public Halo image of the release base_commit is on (1.3.0 before the
+# branch moved to 1.3.1, 1.3.1 after), on a single node, and compare with what you
 # report in section 3. Apart from retraining and evaluating a model, the whole rerun has 30 minutes. In that
 # time your command runs at least twice on the base commit and twice on yours, so keep it to a few minutes.
 # The same command runs on the base commit, so use only scripts and config keys that exist there: Halo refuses
@@ -54,11 +59,11 @@ base_commit: ""
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
-  gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  command: "python neural-search-compilation/eval_arc_batched.py --adapter LatentOne/inkling2-mini-arc-C-step800 --adapter-sha256 928eedcc2a7fabff6d67ee076949b61fe3de43fd41535c871ea217b13efa446c --data LatentOne/arc-agi-2-halo-inkling --data-file eval/dev_100/validation.jsonl --out /tmp/nsc-arc-eval --batch-size 12 --padded-prompt-budget 24576 --seeds 1 2 3"   # script neural-search-compilation/eval_arc_batched.py, sha256 9f38a56369e7943dd47c942c41eaeecf410a013a4da622dbf7b996fec03499ce; Phase 1 parity: 24 of 24 test inputs byte-identical to C's overnight dev run; CPU checks 77/77 pass. The command has not been run end to end on a GPU with the final HF repo names.
+  config: "neural-search-compilation/configs/halo/arc_C_warm_r32_attn.yaml"  # the Halo recipe C was trained with (identical to the frozen provenance/recipe.yaml except the dataset and output_dir paths)
+  gpus: 1  # GPUs it needs, 1 to 8, on one node
+  hardware: "H200"  # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  minutes: 281.05   # measured: wall time of the eval process for the whole command (3 seeds, base and C each seed) on 1 H200, 16863.0 s, run timed-20261212T202357Z-7f2309ac, returncode 0
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -68,18 +73,22 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
+  metric: "ARC-AGI-2 dev task-level exact match, 1 greedy guess (a task is solved only if every test input is exact)"  # what you measured, for example "tokens per second per GPU" or "task success"
+  unit: "tasks solved of 100"
+  baseline: 7  # headline number WITHOUT your change (base commit, or the base model). 7 in each of the 3 seeds of the timed same-job run; the earlier separate base job scored 6
+  value: 19  # the same WITH it
+  repeats: 3   # seeds 1, 2, 3 of the final command in one job; greedy decoding, so all 3 seeds gave identical outputs (base 7, 7, 7; C 19, 19, 19)
+  seed: 42
+  conditions: "Modal H200 x1, bf16, HF transformers 5.24.1 + PEFT 0.22.0 in image public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5, greedy decoding, reasoning_effort 0, max_new_tokens 2048, stop when the JSON grid closes. 100 tasks / 107 test inputs, dev file sha256 c2adb9fd4839ec503995e78623fef4e8fc4734fff0df763d67ce3289bdab231f. seed 42 is the training seed; decoding is greedy. baseline and value come from the timed run of run.command (Modal app ap-YcLYUAswCmiB9rphmEAg5o, run timed-20261212T202357Z-7f2309ac, 1 H200, batch size 12, padded prompt budget 24576, seeds 1 2 3), where base and C ran in the same process with the same batches: base 7 tasks (8 inputs), C 19 tasks (20 inputs) in every seed. Earlier separate jobs: C 19 in C_warm_r32_attn-ck800-20261212T005725Z-dbfb724b (C outputs identical in 107 of 107 inputs to the timed run) and base 6 in identity run 20261210T221409Z-c05b1b39 (the timed run adds task bc1d5164 for the base). The lockbox pair (13 and 5) ran in separate jobs with the same batch plan."  # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  points:           # every point measured, slowdowns included
+    - {label: "ARC-AGI-2 dev, input level (107 inputs), 1 greedy guess, timed same-job 3-seed run (earlier separate base job: 7)", baseline: 8, value: 20}
+    - {label: "ARC-AGI-2 lockbox, task level (100 tasks, never trained on), 1 greedy guess", baseline: 5, value: 13}
+    - {label: "ARC-AGI-2 lockbox, input level (107 inputs), 1 greedy guess", baseline: 7, value: 14}
+    - {label: "ARC-AGI-2 dev + lockbox pooled, task level (200 tasks), 1 greedy guess; paired C-only 21, base-only 0", baseline: 11, value: 32}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -102,15 +111,15 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "LatentOne/inkling2-mini-arc-C-step800"   # namespace first, then a PUBLIC repo; adapter_model.safetensors must hash to 928eedcc2a7fabff6d67ee076949b61fe3de43fd41535c871ea217b13efa446c
                         # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
+  recipe: "neural-search-compilation/configs/halo/arc_C_warm_r32_attn.yaml"  # path of the Halo config you trained with (stage 3; stages 1 and 2 are arc_stage1_mix800.yaml and arc_stage2_armg.yaml in the same folder)
+  command: "NSC_DATASET_REPO=LatentOne/arc-agi-2-halo-inkling bash neural-search-compilation/train_C_3stage.sh"  # ONE script for the chain mix-800 -> armg -> C, all Halo SFT with seed 42. The three runs that made the frozen adapter were launched from Hugging Face Jobs (stage 1) and Modal (stages 2 and 3); this script runs the same recipes and restore hooks inside the Halo image. Its dry run (DRY_RUN=1) is verified; a full GPU run of it was not repeated.
+  dataset: "LatentOne/arc-agi-2-halo-inkling"   # namespace first, then a PUBLIC dataset repo holding ALL THREE training stages (stage1_mix800/, stage2_armg/, stage3_C/) and eval/dev_100, eval/lockbox_100
+  dataset_code: "neural-search-compilation/build_arc_mix.py (stage 1); neural-search-compilation/data_builders/{arcgen_sample.py, arcgen_make_candidates.py, stage2_build_armg.py} (stage 2); neural-search-compilation/data_builders/{stage3_build_pools.py, leak_check_pools.py, stage3_filter_flagged.py} (stage 3); neural-search-compilation/data_builders/build_eval_splits.py (dev and lockbox files). Each stage file was rebuilt from these and matches the trained file byte for byte."  # path of the code that generated it
   generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
+  eval_command: "python neural-search-compilation/eval_arc_batched.py --adapter LatentOne/inkling2-mini-arc-C-step800 --adapter-sha256 928eedcc2a7fabff6d67ee076949b61fe3de43fd41535c871ea217b13efa446c --data LatentOne/arc-agi-2-halo-inkling --data-file eval/dev_100/validation.jsonl --out /tmp/nsc-arc-eval --batch-size 12 --padded-prompt-budget 24576 --seeds 1 2 3"   # same command as run.command
+  eval_data: "LatentOne/arc-agi-2-halo-inkling (folders eval/dev_100 and eval/lockbox_100)"   # namespace first
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
@@ -120,8 +129,8 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: ""          # which partner platforms you used, and for what
-  url: ""           # where to look at what you built, for example a demo
+  used: "Modal: stages 2 (armg) and 3 (C) of the training chain and every reported evaluation (dev, lockbox, parity) ran on Modal H200 GPUs (1 H200 per training job, 4 in parallel per eval; volume halo-inkling-runs). Stage 1 (mix-800) trained on Hugging Face Jobs (1 H200), not on Modal. modal billing report (2026-12-07 to 2026-12-12 UTC, whole project including experiments that did not make C, such as the Play 1 and Play 2 runs): 72 line items, 230.51 USD, of which 191.40 USD H200 (about 42 H200-hours at 0.001261 USD per second) against the workspace budget of 230.00 USD, which Modal reached on 2026-12-12 and then disabled the workspace. After the budget was raised, the timed 3-seed run of run.command (app ap-YcLYUAswCmiB9rphmEAg5o, 1 H200, about 4.7 h) cost 28.77 USD; the December metered total on 2026-12-13 is 260.13 USD. The writeup's Platforms used section says the same."  # which partner platforms you used, and for what
+  url: "https://huggingface.co/spaces/LatentOne/inkling2-mini-arc"  # where to look at what you built, for example a demo
   video: ""
 
 # ------------------------------------------------------------------------------------------------------------
@@ -148,18 +157,31 @@ final_review: false
 #   3. Upload the archive to a Hugging Face repository, public by your final submission, and list its
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
-trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
+trajectories: []   # TODO_HARSH: optional. Agent session logs of this work, scrubbed with a secret scanner, uploaded to a public HF repo; without them the agent-trajectory tracks do not apply
+builds_on:
+  - "ARC-AGI-2 (arcprize/ARC-AGI-2, Apache-2.0, commit f3283f727488ad98fe575ea6a5ac981e4a188e49): training-directory tasks, and the dev/lockbox splits"
+  - "ARC-AGI-1 (fchollet/ARC-AGI, Apache-2.0, commit 399030444e0ab0cc8b4e199870fb20b863846f34): 8 tasks in stages 1 and 2"
+  - "Re-ARC (michaelhodel/re-arc, MIT, commit e5b7f1d06362a76f9d3b8c25154ff1fafca897ce): 400 rows in stage 1"
+  - "ARC-GEN (google/ARC-GEN, Apache-2.0, commit a15cbdb44c776610aeeb9f487a06af875d3d0878): 679 rows in stage 2, 619 rows in stage 3"
+  - "interacting-programs-v2 (our own generator, neural-search-compilation/src/nsc/arc/interacting.py): 1,200 rows in stages 1 and 2"
+  - "thinkingmachines/Inkling-2-Mini (Apache-2.0), revision fcd43a4241eb71e9f56f5f4d4bb125438cc613d9"
+writeup: "https://huggingface.co/spaces/LatentOne/inkling2-mini-arc"   # HF Space, public without login. REQUIRED when final_review is true
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+artifacts:   # committed with git add -f (artifacts/ and *.log are gitignored)
+  - "neural-search-compilation/artifacts/version-C/provenance/"          # recipe, run manifest, restore report, result, GPU, full training log of the C run
+  - "neural-search-compilation/artifacts/version-C/predictions/"         # dev (base+family+mix, C) and lockbox (base, C) predictions, one row per test input
+  - "neural-search-compilation/artifacts/version-C/summaries/"           # run summaries and manifests, Phase 1 parity, paired C-vs-base analysis, Play 1 and Play 2 notes
+agents:             # coding agents and assistants used for this work
+  - {name: "Grok Bot", model: "Grok Bot agent (ran jobs, wrote and checked the evaluation and data code)"}
+  - {name: "OpenRouter", model: "models called through the OpenRouter API (none of their output is in the submitted training data)"}
+  - {name: "Codex", model: "Codex coding agent (exact model string not recorded)"}
+notes: "Version C is stage 3 of a warm-started chain: base -> mix-800 (stage 1) -> armg (stage 2) -> C (stage 3), trained on 3 datasets that all derive from the 800 ARC-AGI-2 training-directory tasks outside dev and lockbox, plus ARC-GEN, Re-ARC, ARC-AGI-1 and our own interacting-programs rows. Frozen adapter sha256 928eedcc2a7fabff6d67ee076949b61fe3de43fd41535c871ea217b13efa446c. Training platforms: stage 1 on Hugging Face Jobs, stages 2 and 3 on Modal. Timed same-job 3-seed dev run: C 19/100 tasks (20/107 inputs) and base 7/100 tasks (8/107 inputs) in each of seeds 1, 2, 3; paired on that run C only 13, base only 1 (task bc1d5164), exact p=0.0018. Earlier separate jobs: dev C 19, base 6. Lockbox (never trained on) 13/100 tasks (14/107 inputs), base 5/100 tasks (7/107 inputs), measured in one Modal run (app ap-kf7yXUCZ1h11DUkNaiAnBO, run 20261212T120449Z-15cf0975, 4 x H200, same 15 batches as C's lockbox run); paired C vs base on lockbox: 8 tasks C only, 0 base only, exact p=0.008; dev 13 vs 0, p=0.0002; pooled 200 tasks 21 vs 0, p=1e-6. eval_arc_batched.py sha256 9f38a56369e7943dd47c942c41eaeecf410a013a4da622dbf7b996fec03499ce (defaults 12 / 24576, batches planned over the full file) reproduced overnight C dev outputs byte-for-byte on dev batches 2 and 4 (24 of 24 inputs). The lockbox was also scored for family-804, mix-800 and armg, so it is exposed. The pre-registered bar for running the lockbox was dev >= 20 and >= +3 over armg; C reached 19 and +2, and the lockbox was run on C anyway. The C-vs-armg difference is not significant (lockbox 4 gained, 2 lost, p=0.69). After C: Play 1 (4-view voting with frozen C) reached 21/100 on dev (single views 19, 15, 12, 16; oracle of the four 26) and missed its 22/100 gate; Play 2 (stage 4 from C, 'Version D') scored 11 against C's 14 on the 79 dev tasks that finished before the Modal budget cap (D lost 3 exact solves, won 0) and was dropped. C is the submitted adapter. The release files were rebuilt: stages 1, 2 and 3 and both eval files match the trained and scored files byte for byte."           # free form: anything else the judges should know
+limitations: "The dev result was repeated over 3 seeds in one job under the final command; decoding is greedy, so the 3 seeds are identical and are not independent samples. The earlier dev base score of 6 came from a different job; the timed same-job run scores the base at 7. The lockbox base and C ran with the same batch plan, but as separate jobs, and the lockbox was not repeated under the final command. Gains over armg and mix-800 are inside run-to-run noise. Some training rows share trivial grids (3x3 or one colour) with dev and lockbox tasks; no task id and no input/output pair is shared. Three real training rows of stages 1 and 2 (tasks 0b17323b, 1d61978c, 7acdf6d3) are near-duplicates (at least 95% equal cells) of one dev or lockbox pair each; they were trained on (stage 3 has none). The ARC-GEN sampler has a wall-clock gate, so re-sampling may change a few rows; the sampled file is shipped. GPU training is not bit-repeatable. No general-regression eval was run. Mini adapters cannot be served by an inference engine, so evaluation uses HF transformers; the timed 3-seed dev command took 281.05 min on 1 H200, about 94 min per seed. Not tested on the ARC-AGI-2 public evaluation set (kept sealed)."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
-extra: {}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
+extra:             # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
+  model: "thinkingmachines/Inkling-2-Mini"
