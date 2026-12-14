@@ -19,3 +19,5 @@ Every script takes its paths on the command line; nothing reads a home folder. A
 The tokenizer for row lengths is the public Inkling-2-Mini one (pass `--tokenizer <local model folder>` to use a local copy). `exclude_rows.json` is the list of 23 candidate rows dropped for overlap in the stage 2 audit. `prompt_render.py` and `bfd.py` are shared helpers (prompt template, and a length-only replica of the best-fit-decreasing packer Halo uses).
 
 Stage 3 builder note: `--realviews-train` is optional. An earlier round-2 views file was used only to avoid repeating prompts; the build without it is byte-identical (no prompt repeated).
+
+The stage 1 interacting-programs-v2 rows come from our own generator in `interacting_programs_v2/` (standard library only; it regenerates the four split files byte for byte from seed 1729). See its README.
